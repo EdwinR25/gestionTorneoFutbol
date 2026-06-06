@@ -1,0 +1,131 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+import java.lang.*;
+
+public class Registro extends JFrame implements ActionListener {
+    private JPanel pnlSeleccion, pnlFormulario, pnlEquipo, pnlJugador , pnlSalida;
+    private JRadioButton radioEquipo, radioJugador;
+    private ButtonGroup grupoSeleccion;
+    private JLabel lblNombreEquipo, lblColorEquipo, lblEstadioEquipo;
+    private JLabel lblNombreJugador, lblApellidoJugador, lblEdadJugador, lblIdJugador, lblEquipoJugador;
+    private JTextField txtNombreEquipo, txtColorEquipo, txtEstadioEquipo;
+    private JTextField txtNombreJugador, txtApellidoJugador, txtEdadJugador, txtIdJugador;
+    private JComboBox comboEquipo;
+    private JButton btnRegistrar, btnLimpiar, btnSalir;
+    private Container contenedor;
+
+    public Registro(){
+        //Menú superior registro
+        this.pnlSeleccion = new JPanel(new GridLayout(1,4));
+        this.radioEquipo = new JRadioButton("Equipo");
+        this.radioJugador = new JRadioButton("Jugador");
+        this.grupoSeleccion = new ButtonGroup();
+        grupoSeleccion.add(radioEquipo);
+        grupoSeleccion.add(radioJugador);
+        pnlSeleccion.add(new JLabel(""));
+        pnlSeleccion.add(radioEquipo);
+        pnlSeleccion.add(radioJugador);
+        pnlSeleccion.add(new JLabel(""));
+
+        //Menú central equipo
+        this.pnlEquipo = new JPanel(new GridLayout(3,2,5,5));
+        this.lblNombreEquipo = new JLabel("Nombre Equipo", JLabel.RIGHT);
+        this.txtNombreEquipo = new JTextField(10);
+        this.lblColorEquipo = new JLabel("Color Equipo", JLabel.RIGHT);
+        this.txtColorEquipo = new JTextField(10);
+        this.lblEstadioEquipo = new JLabel("Estadio Equipo", JLabel.RIGHT);
+        this.txtEstadioEquipo = new JTextField(10);
+        pnlEquipo.add(lblNombreEquipo);
+        pnlEquipo.add(txtNombreEquipo);
+        pnlEquipo.add(lblColorEquipo);
+        pnlEquipo.add(txtColorEquipo);
+        pnlEquipo.add(lblEstadioEquipo);
+        pnlEquipo.add(txtEstadioEquipo);
+        pnlEquipo.setVisible(false);
+
+        //Menú central equipo
+        this.pnlJugador = new JPanel(new GridLayout(5,2,5,5));
+        this.lblNombreJugador = new JLabel("Nombre Jugador", JLabel.RIGHT);
+        this.txtNombreJugador = new JTextField(10);
+        this.lblApellidoJugador = new JLabel("Apellido Jugador", JLabel.RIGHT);
+        this.txtApellidoJugador = new JTextField(10);
+        this.lblEdadJugador = new JLabel("Edad Jugador", JLabel.RIGHT);
+        this.txtEdadJugador = new JTextField(10);
+        this.lblIdJugador = new JLabel("ID Jugador", JLabel.RIGHT);
+        this.txtIdJugador = new JTextField(10);
+        this.lblEquipoJugador = new JLabel("Equipo Jugador", JLabel.RIGHT);
+        this.comboEquipo = new JComboBox<>();
+        comboEquipo.addItem("Equipo1");
+        comboEquipo.addItem("Equipo2");
+        pnlJugador.add(lblNombreJugador);
+        pnlJugador.add(txtNombreJugador);
+        pnlJugador.add(lblApellidoJugador);
+        pnlJugador.add(txtApellidoJugador);
+        pnlJugador.add(lblEdadJugador);
+        pnlJugador.add(txtEdadJugador);
+        pnlJugador.add(lblIdJugador);
+        pnlJugador.add(txtIdJugador);
+        pnlJugador.add(lblEquipoJugador);
+        pnlJugador.add(comboEquipo);
+        pnlJugador.setVisible(false);
+
+        //Menú central
+        this.pnlFormulario = new JPanel(new CardLayout());
+        pnlFormulario.add(pnlEquipo, "EQUIPO");
+        pnlFormulario.add(pnlJugador, "JUGADOR");
+
+        //Menú inferior botones
+        this.pnlSalida = new JPanel(new GridLayout(1,3,5,5));
+        this.btnRegistrar = new JButton("Registrar");
+        this.btnLimpiar = new JButton("Limpiar");
+        this.btnSalir = new JButton("Salir");
+        pnlSalida.add(btnRegistrar);
+        pnlSalida.add(btnLimpiar);
+        pnlSalida.add(btnSalir);
+
+        radioJugador.addActionListener(this);
+        radioEquipo.addActionListener(this);
+        btnRegistrar.addActionListener(this);
+        btnLimpiar.addActionListener(this);
+        btnSalir.addActionListener(this);
+
+
+        this.contenedor = getContentPane();
+        contenedor.setLayout(new BorderLayout());
+        contenedor.add(pnlSeleccion, BorderLayout.NORTH);
+        contenedor.add(pnlFormulario, BorderLayout.CENTER);
+        contenedor.add(pnlSalida, BorderLayout.SOUTH);
+
+        setTitle("Registro");
+        setSize(400,300);
+        setVisible(true);
+        setLocationRelativeTo(null);
+        setResizable(false);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent evento){
+        CardLayout c1 = (CardLayout) pnlFormulario.getLayout();
+        if(evento.getSource() == radioEquipo){
+            c1.show(pnlFormulario, "EQUIPO");
+        }
+        if(evento.getSource() == radioJugador){
+            c1.show(pnlFormulario, "JUGADOR");
+        }
+        if(evento.getSource() == btnRegistrar){
+
+        }
+        if(evento.getSource() == btnLimpiar ){
+
+        }
+        if(evento.getSource() == btnSalir ){
+            this.setVisible(false);
+            this.dispose();
+            Principal p = new Principal();
+            p.setVisible(true);
+        }
+
+    }
+}
