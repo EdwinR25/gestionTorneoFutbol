@@ -118,7 +118,7 @@ public class Registro extends JFrame implements ActionListener {
 
         }
         if(evento.getSource() == btnLimpiar ){
-
+            limpiar();
         }
         if(evento.getSource() == btnSalir ){
             this.setVisible(false);
@@ -127,5 +127,14 @@ public class Registro extends JFrame implements ActionListener {
             p.setVisible(true);
         }
 
+    }
+    public void limpiar(){
+        txtNombreEquipo.setText("");
+        txtColorEquipo.setText("");
+        txtEstadioEquipo.setText("");
+        txtNombreJugador.setText("");
+        txtApellidoJugador.setText("");
+        txtEdadJugador.setText("");
+        txtIdJugador.setText("");
     }
 }
