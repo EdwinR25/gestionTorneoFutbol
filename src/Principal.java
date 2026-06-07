@@ -8,7 +8,11 @@ public class Principal extends JFrame implements ActionListener{
     private JButton btnReinicio, btnSalir;
     private Container contenedor;
 
-    public Principal() {
+    private Liga liga;
+
+    public Principal(Liga liga) {
+        this.liga = liga;
+
         //definicion objetos panel del titulo
         this.pnlTitulo = new JPanel(new GridLayout(1,1,5,5));
         pnlTitulo.add(new JLabel("LIGA DE CAMPEONES", JLabel.CENTER));
@@ -63,12 +67,12 @@ public class Principal extends JFrame implements ActionListener{
         if (evento.getSource() == btnRegistro){
             setVisible(false);
             this.dispose();
-            new Registro();
+            new Registro(liga);
         }
         if(evento.getSource() == btnResultado){
             setVisible(false);
             this.dispose();
-            new Resultado();
+            new Resultado(liga);
         }
         if(evento.getSource() == btnSalir){
             System.exit(0);

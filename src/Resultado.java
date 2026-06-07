@@ -11,7 +11,12 @@ public class Resultado extends JFrame implements ActionListener {
     private JComboBox comboJornadas;
     private Container contenedor;
 
-    public Resultado(){
+    private Liga liga;
+
+    public Resultado(Liga liga){
+        this.liga = liga;
+
+
         this.pnlTitulo = new JPanel(new GridLayout(2,1,5,5));
         this.lblTitulo = new JLabel("RESULTADOS", JLabel.CENTER);
         pnlTitulo.add(lblTitulo);
@@ -63,7 +68,7 @@ public class Resultado extends JFrame implements ActionListener {
         if(evento.getSource() == btnSalir){
             this.setVisible(false);
             this.dispose();
-            Principal p2 = new Principal();
+            Principal p2 = new Principal(liga);
             p2.setVisible(true);
         }
         if(evento.getSource() == btnLimpiar){

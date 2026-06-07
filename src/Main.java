@@ -2,6 +2,10 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        Principal p1 = new Principal();
+
+        Liga liga = new Liga();
+
+        Principal principal = new Principal(liga);
+        principal.setVisible(true);
     }
 }

@@ -16,7 +16,11 @@ public class Registro extends JFrame implements ActionListener {
     private JButton btnRegistrar, btnLimpiar, btnSalir;
     private Container contenedor;
 
-    public Registro(){
+    private Liga liga;
+
+    public Registro(Liga liga){
+        this.liga = liga;
+
         //Menú superior registro
         this.pnlSeleccion = new JPanel(new GridLayout(1,4));
         this.radioEquipo = new JRadioButton("Equipo");
@@ -57,8 +61,7 @@ public class Registro extends JFrame implements ActionListener {
         this.txtIdJugador = new JTextField(10);
         this.lblEquipoJugador = new JLabel("Equipo Jugador", JLabel.RIGHT);
         this.comboEquipo = new JComboBox<>();
-        comboEquipo.addItem("Equipo1");
-        comboEquipo.addItem("Equipo2");
+        actualizarCombo();
         pnlJugador.add(lblNombreJugador);
         pnlJugador.add(txtNombreJugador);
         pnlJugador.add(lblApellidoJugador);
@@ -115,7 +118,17 @@ public class Registro extends JFrame implements ActionListener {
             c1.show(pnlFormulario, "JUGADOR");
         }
         if(evento.getSource() == btnRegistrar){
-
+            if(radioEquipo.isSelected()){
+                Equipo equipo = new Equipo(txtNombreEquipo.getText(),txtColorEquipo.getText(),txtEstadioEquipo.getText());
+                liga.getEquipos().insertar(equipo);
+                actualizarCombo();
+            }
+            if(radioJugador.isSelected()){
+                Jugador jugador = new Jugador(txtNombreJugador.getText(),txtApellidoJugador.getText(),Integer.parseInt(txtEdadJugador.getText()),
+                        Integer.parseInt(txtIdJugador.getText()));
+                Equipo equipoSeleccionado = (Equipo) comboEquipo.getSelectedItem();
+                equipoSeleccionado.getJugadores().insertar(jugador);
+            }
         }
         if(evento.getSource() == btnLimpiar ){
             limpiar();
@@ -123,11 +136,21 @@ public class Registro extends JFrame implements ActionListener {
         if(evento.getSource() == btnSalir ){
             this.setVisible(false);
             this.dispose();
-            Principal p = new Principal();
+            Principal p = new Principal(liga);
             p.setVisible(true);
         }
 
     }
+
+    public void actualizarCombo(){
+        comboEquipo.removeAllItems();
+        NodoEquipo aux = liga.getEquipos().getPrimero();
+        while(aux != null){
+            comboEquipo.addItem(aux.getEquipo());
+            aux = aux.getSiguiente();
+        }
+    }
+
     public void limpiar(){
         txtNombreEquipo.setText("");
         txtColorEquipo.setText("");

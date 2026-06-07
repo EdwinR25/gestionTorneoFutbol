@@ -38,4 +38,9 @@ public class Equipo {
     public ListaJugadores getJugadores() {
         return jugadores;
     }
+
+    @Override
+    public String toString() {
+        return nombre;
+    }
 }
