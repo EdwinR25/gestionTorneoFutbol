@@ -1,18 +1,21 @@
-import java.util.ArrayList;
-
 public class Jornada{
     private int fecha;
-    private ArrayList<Partido> partidos;
+    private ListaPartidos partidos;
 
     public Jornada(int fecha) {
         this.fecha = fecha;
-        this.partidos = new ArrayList<>();
+        this.partidos = new ListaPartidos();
     }
 
     public int getFecha(){
         return fecha;
     }
-    public ArrayList<Partido> getPartidos(){
+
+    public void setFecha(int fecha){
+        this.fecha = fecha;
+    }
+
+    public ListaPartidos getPartidos(){
         return partidos;
     }
 }

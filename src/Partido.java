@@ -7,8 +7,8 @@ public class Partido {
     public Partido(Equipo local, Equipo visitante) {
         this.local = local;
         this.visitante = visitante;
-        this.golesLocal = -1;
-        this.golesVisitante = -1;
+        this.golesLocal = 0;
+        this.golesVisitante = 0;
     }
 
     public Equipo getLocal() {
