@@ -2,11 +2,13 @@ public class Equipo {
     private String nombre;
     private String color;
     private String estadio;
+    private ListaJugadores jugadores;
 
     public Equipo(String nombre, String color, String estadio) {
         this.nombre = nombre;
         this.color = color;
         this.estadio = estadio;
+        this.jugadores = new ListaJugadores();
     }
 
     public String getNombre() {
@@ -31,5 +33,9 @@ public class Equipo {
 
     public void setEstadio(String estadio) {
         this.estadio = estadio;
+    }
+
+    public ListaJugadores getJugadores() {
+        return jugadores;
     }
 }

@@ -3,14 +3,12 @@ public class Jugador {
     private String apellido;
     private int edad;
     private int id;
-    private String equipo;
 
-    public Jugador(String nombre, String apellido, int edad, int id, String equipo) {
+    public Jugador(String nombre, String apellido, int edad, int id) {
         this.nombre = nombre;
         this.apellido = apellido;
         this.edad = edad;
         this.id = id;
-        this.equipo = equipo;
     }
 
     public String getNombre() {
@@ -45,11 +43,4 @@ public class Jugador {
         this.id = id;
     }
 
-    public String getEquipo() {
-        return equipo;
-    }
-
-    public void setEquipo(String equipo) {
-        this.equipo = equipo;
-    }
 }
