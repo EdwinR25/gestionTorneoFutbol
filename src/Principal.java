@@ -65,6 +65,11 @@ public class Principal extends JFrame implements ActionListener{
             this.dispose();
             new Registro();
         }
+        if(evento.getSource() == btnResultado){
+            setVisible(false);
+            this.dispose();
+            new Resultado();
+        }
         if(evento.getSource() == btnSalir){
             System.exit(0);
         }
