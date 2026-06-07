@@ -5,7 +5,7 @@ import java.lang.*;
 public class Principal extends JFrame implements ActionListener{
     private JPanel pnlTitulo, pnlOpciones, pnlSalida;
     private JButton btnRegistro, btnConsulta, btnResultado, btnClasificacion;
-    private JButton btnReinicio, btnSalir;
+    private JButton btnReinicio, btnGenerar, btnSalir;
     private Container contenedor;
 
     private Liga liga;
@@ -34,9 +34,10 @@ public class Principal extends JFrame implements ActionListener{
         this.pnlSalida = new JPanel();
         this.pnlSalida.setLayout(new GridLayout(1,3, 5, 5));
         this.btnReinicio = new JButton("Reiniciar");
+        this.btnGenerar = new JButton("Generar");
         this.btnSalir = new JButton("Salir");
         pnlSalida.add(btnReinicio);
-        pnlSalida.add(new JLabel(""));
+        pnlSalida.add(btnGenerar);
         pnlSalida.add(btnSalir);
 
         // Asignación de las acciones a los botones
@@ -45,6 +46,7 @@ public class Principal extends JFrame implements ActionListener{
         btnResultado.addActionListener(this);
         btnClasificacion.addActionListener(this);
         btnReinicio.addActionListener(this);
+        btnGenerar.addActionListener(this);
         btnSalir.addActionListener(this);
 
         // el contenedor obtiene el frame donde ubica los objetos graficos
@@ -73,6 +75,10 @@ public class Principal extends JFrame implements ActionListener{
             setVisible(false);
             this.dispose();
             new Resultado(liga);
+        }
+        if(evento.getSource() == btnGenerar){
+            liga.generarCalendario();
+            liga.mostrarCalendario();
         }
         if(evento.getSource() == btnSalir){
             System.exit(0);

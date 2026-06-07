@@ -1,11 +1,84 @@
 public class Liga {
     private ListaEquipos listaEquipos;
+    private ListaJornadas listaJornadas;
 
     public Liga(){
         listaEquipos = new ListaEquipos();
+        listaJornadas = new ListaJornadas();
     }
 
     public ListaEquipos getEquipos(){
         return listaEquipos;
+    }
+
+    public ListaJornadas getJornadas(){
+        return listaJornadas;
+    }
+
+    public void generarCalendario(){
+        int cantidad = listaEquipos.contar();
+        if(cantidad < 2){
+            return;
+        }
+        if(cantidad % 2 != 0){
+            System.out.println("Pendiente...");
+            return;
+        }
+
+        Equipo[] equipos = new Equipo[cantidad];
+        NodoEquipo aux = listaEquipos.getPrimero();
+        int i = 0;
+        while(aux != null){
+            equipos[i] = aux.getEquipo();
+            i++;
+            aux = aux.getSiguiente();
+        }
+
+        int jornadasIda = cantidad - 1;
+        Jornada jornada1 = new Jornada(1);
+        for (int j = 0; j < jornadasIda; j++) {
+            Jornada jornada = new Jornada(j+1);
+            for (int k = 0; k < cantidad/2; k++) {
+                Equipo local = equipos[k];
+                Equipo visitante = equipos[cantidad -1 -k];
+                Partido partido = new Partido(local, visitante);
+                jornada.getPartidos().insertar(partido);
+            }
+            listaJornadas.insertar(jornada);
+            Equipo ultimo = equipos[cantidad -1];
+            for (int r = cantidad -1; r > 1; r--){
+                equipos[r] = equipos[r-1];
+            }
+            equipos[1] = ultimo;
+        }
+    }
+
+    public void mostrarCalendario(){
+        NodoJornada auxJornada =
+                listaJornadas.getPrimero();
+        while(auxJornada != null){
+            Jornada jornada =
+                    auxJornada.getJornada();
+            System.out.println(
+                    "\nJORNADA "
+                            + jornada.getFecha()
+            );
+            NodoPartido auxPartido =
+                    jornada.getPartidos()
+                            .getPrimero();
+            while(auxPartido != null){
+                Partido partido =
+                        auxPartido.getPartido();
+                System.out.println(
+                        partido.getLocal().getNombre()
+                                + " vs "
+                                + partido.getVisitante().getNombre()
+                );
+                auxPartido =
+                        auxPartido.getSiguiente();
+            }
+            auxJornada =
+                    auxJornada.getSiguiente();
+        }
     }
 }
