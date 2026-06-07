@@ -1,4 +1,5 @@
 public class ListaJugadores {
+
     private NodoJugador primero;
 
     public ListaJugadores(){
