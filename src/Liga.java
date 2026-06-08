@@ -16,6 +16,7 @@ public class Liga {
     }
 
     public void generarCalendario(){
+        listaJornadas = new ListaJornadas();
         boolean impar = false;
         int cantidad = listaEquipos.contar();
         if(cantidad < 2){
@@ -31,12 +32,12 @@ public class Liga {
         int i = 0;
         int fecha = 0;
         while(aux != null){
-            if(impar){
-                equipos[cantidad-1] = new Equipo("Descansa","","");
-            }
             equipos[i] = aux.getEquipo();
             i++;
             aux = aux.getSiguiente();
+        }
+        if(impar){
+            equipos[cantidad-1] = new Equipo("Descansa","","");
         }
 
         int jornadasIda = cantidad - 1;

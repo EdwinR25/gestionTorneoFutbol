@@ -119,19 +119,46 @@ public class Registro extends JFrame implements ActionListener {
         }
         if(evento.getSource() == btnRegistrar){
             if(radioEquipo.isSelected()){
-                Equipo equipo = new Equipo(txtNombreEquipo.getText(),txtColorEquipo.getText(),txtEstadioEquipo.getText());
-                liga.getEquipos().insertar(equipo);
-                actualizarCombo();
-                JOptionPane.showMessageDialog(null, "Equipo registrado correctamente.");
-                limpiar();
+                String nombreEquipo = txtNombreEquipo.getText().trim();
+                String colorEquipo = txtColorEquipo.getText().trim();
+                String estadioEquipo = txtEstadioEquipo.getText().trim();
+                if(nombreEquipo.isEmpty() || colorEquipo.isEmpty() || estadioEquipo.isEmpty()){
+                    JOptionPane.showMessageDialog(null, "Debe llenar todos los campos para crear un equipo.");
+                    return;
+                } else {
+                    Equipo equipo = new Equipo(nombreEquipo, colorEquipo, estadioEquipo);
+                    if(validarRepetidos(equipo)){
+                        JOptionPane.showMessageDialog(null, "Este equipo ya existe en la liga.");
+                    } else{
+                        liga.getEquipos().insertar(equipo);
+                        actualizarCombo();
+                        JOptionPane.showMessageDialog(null, "Equipo registrado correctamente.");
+                        limpiar();
+                    }
+                }
             }
             if(radioJugador.isSelected()){
-                Jugador jugador = new Jugador(txtNombreJugador.getText(),txtApellidoJugador.getText(),Integer.parseInt(txtEdadJugador.getText()),
-                        Integer.parseInt(txtIdJugador.getText()));
-                Equipo equipoSeleccionado = (Equipo) comboEquipo.getSelectedItem();
-                equipoSeleccionado.getJugadores().insertar(jugador);
-                JOptionPane.showMessageDialog(null, "Jugador registrado correctamente.");
-                limpiar();
+                String nombreJugador = txtNombreJugador.getText().trim();
+                String apellidoJugador = txtApellidoJugador.getText().trim();
+                String edadJugador = txtEdadJugador.getText().trim();
+                String idJugador = txtIdJugador.getText().trim();
+                if(nombreJugador.isEmpty() || apellidoJugador.isEmpty() || edadJugador.isEmpty() || idJugador.isEmpty()){
+                    JOptionPane.showMessageDialog(null, "Debe llenar todos los campos para crear un jugador.");
+                    return;
+                } else{
+                    try{
+                        int edad = Integer.parseInt(txtEdadJugador.getText());
+                        int id = Integer.parseInt(txtIdJugador.getText());
+                        Jugador jugador = new Jugador(nombreJugador,apellidoJugador,edad, id);
+                        Equipo equipoSeleccionado = (Equipo) comboEquipo.getSelectedItem();
+                        equipoSeleccionado.getJugadores().insertar(jugador);
+                        JOptionPane.showMessageDialog(null, "Jugador registrado correctamente.");
+                        limpiar();
+                    } catch(NumberFormatException e){
+                        JOptionPane.showMessageDialog(null, "Edad e ID deben ser numéricos");
+                        return;
+                    }
+                }
             }
         }
         if(evento.getSource() == btnLimpiar ){
@@ -153,6 +180,17 @@ public class Registro extends JFrame implements ActionListener {
             comboEquipo.addItem(aux.getEquipo());
             aux = aux.getSiguiente();
         }
+    }
+
+    public boolean validarRepetidos(Equipo equipo){
+        NodoEquipo aux = liga.getEquipos().getPrimero();
+        while(aux != null){
+            if(aux.getEquipo().getNombre().equalsIgnoreCase(equipo.getNombre())){
+                return true;
+            }
+            aux = aux.getSiguiente();
+        }
+        return false;
     }
 
     public void limpiar(){

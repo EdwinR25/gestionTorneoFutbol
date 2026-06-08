@@ -74,21 +74,15 @@ public class Resultado extends JFrame implements ActionListener {
             mostrarJornada();
         }
         if(evento.getSource() == btnGuardar){
-           Jornada jornada = (Jornada) comboJornadas.getSelectedItem();
-           NodoPartido aux = jornada.getPartidos().getPrimero();
-           int i = 0;
-           while(aux != null){
-               Partido partido = aux.getPartido();
-               partido.setGolesLocal(Integer.parseInt(txtLocal[i].getText()));
-               partido.setGolesVisitante(Integer.parseInt(txtVisitante[i].getText()));
-               i++;
-               aux = aux.getSiguiente();
-           }
+            guardarMarcadores();
         }
     }
 
     public void limpiar(){
-
+        for (int i = 0; i < txtLocal.length; i++) {
+            txtLocal[i].setText("");
+            txtVisitante[i].setText("");
+        }
     }
 
     public void cargarJornadas(){
@@ -140,5 +134,31 @@ public class Resultado extends JFrame implements ActionListener {
         }
         pnlResultado.revalidate();
         pnlResultado.repaint();
+    }
+
+    public void guardarMarcadores(){
+        Jornada jornada = (Jornada) comboJornadas.getSelectedItem();
+        NodoPartido aux = jornada.getPartidos().getPrimero();
+        int i = 0;
+        while(aux != null){
+            try{
+                int golesLocal = Integer.parseInt(txtLocal[i].getText().trim());
+                int golesVisitante = Integer.parseInt(txtVisitante[i].getText().trim());
+                if (golesLocal < 0 || golesVisitante < 0){
+                    JOptionPane.showMessageDialog(null, "Los goles no pueden ser negativos.");
+                    return;
+                }
+                Partido partido = aux.getPartido();
+                partido.setGolesLocal(golesLocal);
+                partido.setGolesVisitante(golesVisitante);
+                partido.setJugado(true);
+            } catch (NumberFormatException e){
+                JOptionPane.showMessageDialog(null, "Los marcadores deben ser numéricos.");
+                return;
+            }
+            aux = aux.getSiguiente();
+            i++;
+        }
+        JOptionPane.showMessageDialog(null, "Resultados guardados correctamente.");
     }
 }

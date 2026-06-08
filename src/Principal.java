@@ -5,7 +5,7 @@ import java.lang.*;
 public class Principal extends JFrame implements ActionListener{
     private JPanel pnlTitulo, pnlOpciones, pnlSalida;
     private JButton btnRegistro, btnConsulta, btnResultado, btnClasificacion;
-    private JButton btnReinicio, btnGenerar, btnSalir;
+    private JButton btnGenerar, btnSalir;
     private Container contenedor;
 
     private Liga liga;
@@ -32,11 +32,9 @@ public class Principal extends JFrame implements ActionListener{
 
         //definicion panel de los botones
         this.pnlSalida = new JPanel();
-        this.pnlSalida.setLayout(new GridLayout(1,3, 5, 5));
-        this.btnReinicio = new JButton("Reiniciar");
-        this.btnGenerar = new JButton("Simular");
+        this.pnlSalida.setLayout(new GridLayout(1,2, 5, 5));
+        this.btnGenerar = new JButton("Iniciar Liga");
         this.btnSalir = new JButton("Salir");
-        pnlSalida.add(btnReinicio);
         pnlSalida.add(btnGenerar);
         pnlSalida.add(btnSalir);
 
@@ -45,7 +43,6 @@ public class Principal extends JFrame implements ActionListener{
         btnConsulta.addActionListener(this);
         btnResultado.addActionListener(this);
         btnClasificacion.addActionListener(this);
-        btnReinicio.addActionListener(this);
         btnGenerar.addActionListener(this);
         btnSalir.addActionListener(this);
 
@@ -62,13 +59,6 @@ public class Principal extends JFrame implements ActionListener{
         setVisible(true);
         setLocationRelativeTo(null);
         setResizable(false);
-        Equipo e1 = new Equipo("Nacional","Verde","Atanasio");
-        Equipo e2 = new Equipo("Millonarios","Azul","Campín");
-        Equipo e3 = new Equipo("America","Rojo","Pascual");
-        liga.getEquipos().insertar(e1);
-        liga.getEquipos().insertar(e2);
-        liga.getEquipos().insertar(e3);
-
     }
 
     public void actionPerformed(ActionEvent evento) {
