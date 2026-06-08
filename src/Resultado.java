@@ -106,7 +106,11 @@ public class Resultado extends JFrame implements ActionListener {
         NodoPartido aux = jornada.getPartidos().getPrimero();
         txtLocal = new JTextField[cantidadPartidos];
         txtVisitante = new JTextField[cantidadPartidos];
-        pnlResultado.setLayout(new GridLayout(cantidadPartidos,5,5,5));
+        if(jornada.getEquipoDescansa() == null){
+            pnlResultado.setLayout(new GridLayout(cantidadPartidos,5,5,5));
+        } else {
+            pnlResultado.setLayout(new GridLayout(cantidadPartidos + 1,5,5,5));
+        }
         int i = 0;
         while(aux != null){
             Partido partido = aux.getPartido();
@@ -117,10 +121,22 @@ public class Resultado extends JFrame implements ActionListener {
             pnlResultado.add(new JLabel("-", JLabel.CENTER));
             pnlResultado.add(txtVisitante[i]);
             pnlResultado.add(new JLabel(partido.getVisitante().getNombre()));
-            txtLocal[i].setText(String.valueOf(partido.getGolesLocal()));
-            txtVisitante[i].setText(String.valueOf(partido.getGolesVisitante()));
+            if(partido.isJugado()) {
+                txtLocal[i].setText(String.valueOf(partido.getGolesLocal()));
+                txtVisitante[i].setText(String.valueOf(partido.getGolesVisitante()));
+            } else{
+                txtLocal[i].setText("");
+                txtVisitante[i].setText("");
+            }
             i++;
             aux = aux.getSiguiente();
+        }
+        if(jornada.getEquipoDescansa() != null){
+            pnlResultado.add(new JLabel(""));
+            pnlResultado.add(new JLabel("Descansa:",JLabel.RIGHT));
+            pnlResultado.add(new JLabel(jornada.getEquipoDescansa().getNombre(),JLabel.LEFT));
+            pnlResultado.add(new JLabel(""));
+            pnlResultado.add(new JLabel(""));
         }
         pnlResultado.revalidate();
         pnlResultado.repaint();

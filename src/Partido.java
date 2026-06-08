@@ -3,12 +3,14 @@ public class Partido {
     private Equipo visitante;
     private int golesLocal;
     private int golesVisitante;
+    private boolean jugado;
 
     public Partido(Equipo local, Equipo visitante) {
         this.local = local;
         this.visitante = visitante;
         this.golesLocal = 0;
         this.golesVisitante = 0;
+        this.jugado = false;
     }
 
     public Equipo getLocal() {
@@ -41,5 +43,13 @@ public class Partido {
 
     public void setGolesVisitante(int golesVisitante) {
         this.golesVisitante = golesVisitante;
+    }
+
+    public boolean isJugado() {
+        return jugado;
+    }
+
+    public void setJugado(boolean jugado) {
+        this.jugado = jugado;
     }
 }

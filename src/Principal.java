@@ -34,7 +34,7 @@ public class Principal extends JFrame implements ActionListener{
         this.pnlSalida = new JPanel();
         this.pnlSalida.setLayout(new GridLayout(1,3, 5, 5));
         this.btnReinicio = new JButton("Reiniciar");
-        this.btnGenerar = new JButton("Generar");
+        this.btnGenerar = new JButton("Simular");
         this.btnSalir = new JButton("Salir");
         pnlSalida.add(btnReinicio);
         pnlSalida.add(btnGenerar);
@@ -62,6 +62,12 @@ public class Principal extends JFrame implements ActionListener{
         setVisible(true);
         setLocationRelativeTo(null);
         setResizable(false);
+        Equipo e1 = new Equipo("Nacional","Verde","Atanasio");
+        Equipo e2 = new Equipo("Millonarios","Azul","Campín");
+        Equipo e3 = new Equipo("America","Rojo","Pascual");
+        liga.getEquipos().insertar(e1);
+        liga.getEquipos().insertar(e2);
+        liga.getEquipos().insertar(e3);
 
     }
 

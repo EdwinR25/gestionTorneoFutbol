@@ -1,6 +1,7 @@
 public class Jornada{
     private int fecha;
     private ListaPartidos partidos;
+    private Equipo equipoDescansa;
 
     public Jornada(int fecha) {
         this.fecha = fecha;
@@ -17,6 +18,14 @@ public class Jornada{
 
     public ListaPartidos getPartidos(){
         return partidos;
+    }
+
+    public Equipo getEquipoDescansa() {
+        return equipoDescansa;
+    }
+
+    public void setEquipoDescansa(Equipo equipoDescansa) {
+        this.equipoDescansa = equipoDescansa;
     }
 
     @Override

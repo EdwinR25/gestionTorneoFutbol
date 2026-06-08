@@ -16,13 +16,14 @@ public class Liga {
     }
 
     public void generarCalendario(){
+        boolean impar = false;
         int cantidad = listaEquipos.contar();
         if(cantidad < 2){
             return;
         }
         if(cantidad % 2 != 0){
-            System.out.println("Pendiente...");
-            return;
+            impar = true;
+            cantidad++;
         }
 
         Equipo[] equipos = new Equipo[cantidad];
@@ -30,6 +31,9 @@ public class Liga {
         int i = 0;
         int fecha = 0;
         while(aux != null){
+            if(impar){
+                equipos[cantidad-1] = new Equipo("Descansa","","");
+            }
             equipos[i] = aux.getEquipo();
             i++;
             aux = aux.getSiguiente();
@@ -42,8 +46,16 @@ public class Liga {
             for (int k = 0; k < cantidad/2; k++) {
                 Equipo local = equipos[k];
                 Equipo visitante = equipos[cantidad -1 -k];
-                Partido partido = new Partido(local, visitante);
-                jornada.getPartidos().insertar(partido);
+                if(!local.getNombre().equals("Descansa") && !visitante.getNombre().equals("Descansa")){
+                    Partido partido = new Partido(local, visitante);
+                    jornada.getPartidos().insertar(partido);
+                }
+                if(visitante.getNombre().equals("Descansa")){
+                    jornada.setEquipoDescansa(local);
+                }
+                if(local.getNombre().equals("Descansa")){
+                    jornada.setEquipoDescansa(visitante);
+                }
             }
             listaJornadas.insertar(jornada);
             Equipo ultimo = equipos[cantidad -1];
@@ -57,6 +69,7 @@ public class Liga {
         for(int j = 0; j < jornadasIda; j++){
             Jornada jornadaIda = auxJornada.getJornada();
             Jornada jornadaVuelta = new Jornada(fecha +1);
+            jornadaVuelta.setEquipoDescansa(jornadaIda.getEquipoDescansa());
             NodoPartido auxPartido = jornadaIda.getPartidos().getPrimero();
             while(auxPartido != null){
                 Partido ida = auxPartido.getPartido();
