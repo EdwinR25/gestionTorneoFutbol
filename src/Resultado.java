@@ -1,3 +1,4 @@
+import javax.naming.AuthenticationException;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -72,6 +73,18 @@ public class Resultado extends JFrame implements ActionListener {
         if(evento.getSource() == comboJornadas){
             mostrarJornada();
         }
+        if(evento.getSource() == btnGuardar){
+           Jornada jornada = (Jornada) comboJornadas.getSelectedItem();
+           NodoPartido aux = jornada.getPartidos().getPrimero();
+           int i = 0;
+           while(aux != null){
+               Partido partido = aux.getPartido();
+               partido.setGolesLocal(Integer.parseInt(txtLocal[i].getText()));
+               partido.setGolesVisitante(Integer.parseInt(txtVisitante[i].getText()));
+               i++;
+               aux = aux.getSiguiente();
+           }
+        }
     }
 
     public void limpiar(){
@@ -91,14 +104,22 @@ public class Resultado extends JFrame implements ActionListener {
         Jornada jornada = (Jornada) comboJornadas.getSelectedItem();
         int cantidadPartidos = jornada.getPartidos().contar();
         NodoPartido aux = jornada.getPartidos().getPrimero();
+        txtLocal = new JTextField[cantidadPartidos];
+        txtVisitante = new JTextField[cantidadPartidos];
         pnlResultado.setLayout(new GridLayout(cantidadPartidos,5,5,5));
+        int i = 0;
         while(aux != null){
             Partido partido = aux.getPartido();
+            txtLocal[i] = new JTextField(2);
+            txtVisitante[i] = new JTextField(2);
             pnlResultado.add(new JLabel(partido.getLocal().getNombre()));
-            pnlResultado.add(new JTextField(2));
+            pnlResultado.add(txtLocal[i]);
             pnlResultado.add(new JLabel("-", JLabel.CENTER));
-            pnlResultado.add(new JTextField(2));
+            pnlResultado.add(txtVisitante[i]);
             pnlResultado.add(new JLabel(partido.getVisitante().getNombre()));
+            txtLocal[i].setText(String.valueOf(partido.getGolesLocal()));
+            txtVisitante[i].setText(String.valueOf(partido.getGolesVisitante()));
+            i++;
             aux = aux.getSiguiente();
         }
         pnlResultado.revalidate();
