@@ -22,4 +22,14 @@ public class ListaPartidos {
             aux.setSiguiente(nuevo);
         }
     }
+
+    public int contar() {
+        int contador = 0;
+        NodoPartido aux = primero;
+        while (aux != null) {
+            contador++;
+            aux = aux.getSiguiente();
+        }
+        return contador;
+    }
 }

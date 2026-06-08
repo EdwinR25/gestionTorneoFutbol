@@ -18,4 +18,9 @@ public class Jornada{
     public ListaPartidos getPartidos(){
         return partidos;
     }
+
+    @Override
+    public String toString(){
+        return "Fecha " + fecha;
+    }
 }

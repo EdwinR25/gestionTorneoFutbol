@@ -28,6 +28,7 @@ public class Liga {
         Equipo[] equipos = new Equipo[cantidad];
         NodoEquipo aux = listaEquipos.getPrimero();
         int i = 0;
+        int fecha = 0;
         while(aux != null){
             equipos[i] = aux.getEquipo();
             i++;
@@ -37,7 +38,7 @@ public class Liga {
         int jornadasIda = cantidad - 1;
         Jornada jornada1 = new Jornada(1);
         for (int j = 0; j < jornadasIda; j++) {
-            Jornada jornada = new Jornada(j+1);
+            Jornada jornada = new Jornada(fecha + 1);
             for (int k = 0; k < cantidad/2; k++) {
                 Equipo local = equipos[k];
                 Equipo visitante = equipos[cantidad -1 -k];
@@ -50,6 +51,22 @@ public class Liga {
                 equipos[r] = equipos[r-1];
             }
             equipos[1] = ultimo;
+            fecha++;
+        }
+        NodoJornada auxJornada = listaJornadas.getPrimero();
+        for(int j = 0; j < jornadasIda; j++){
+            Jornada jornadaIda = auxJornada.getJornada();
+            Jornada jornadaVuelta = new Jornada(fecha +1);
+            NodoPartido auxPartido = jornadaIda.getPartidos().getPrimero();
+            while(auxPartido != null){
+                Partido ida = auxPartido.getPartido();
+                Partido vuelta = new Partido(ida.getVisitante(), ida.getLocal());
+                jornadaVuelta.getPartidos().insertar(vuelta);
+                auxPartido = auxPartido.getSiguiente();
+            }
+            listaJornadas.insertar(jornadaVuelta);
+            auxJornada = auxJornada.getSiguiente();
+            fecha++;
         }
     }
 

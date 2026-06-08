@@ -78,7 +78,7 @@ public class Principal extends JFrame implements ActionListener{
         }
         if(evento.getSource() == btnGenerar){
             liga.generarCalendario();
-            liga.mostrarCalendario();
+            JOptionPane.showMessageDialog(null, "Calendario generado correctamente.");
         }
         if(evento.getSource() == btnSalir){
             System.exit(0);

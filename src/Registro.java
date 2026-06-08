@@ -122,12 +122,16 @@ public class Registro extends JFrame implements ActionListener {
                 Equipo equipo = new Equipo(txtNombreEquipo.getText(),txtColorEquipo.getText(),txtEstadioEquipo.getText());
                 liga.getEquipos().insertar(equipo);
                 actualizarCombo();
+                JOptionPane.showMessageDialog(null, "Equipo registrado correctamente.");
+                limpiar();
             }
             if(radioJugador.isSelected()){
                 Jugador jugador = new Jugador(txtNombreJugador.getText(),txtApellidoJugador.getText(),Integer.parseInt(txtEdadJugador.getText()),
                         Integer.parseInt(txtIdJugador.getText()));
                 Equipo equipoSeleccionado = (Equipo) comboEquipo.getSelectedItem();
                 equipoSeleccionado.getJugadores().insertar(jugador);
+                JOptionPane.showMessageDialog(null, "Jugador registrado correctamente.");
+                limpiar();
             }
         }
         if(evento.getSource() == btnLimpiar ){

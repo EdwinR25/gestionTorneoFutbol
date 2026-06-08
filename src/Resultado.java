@@ -10,30 +10,24 @@ public class Resultado extends JFrame implements ActionListener {
     private JButton btnGuardar, btnLimpiar, btnSalir;
     private JComboBox comboJornadas;
     private Container contenedor;
+    private JTextField[] txtLocal, txtVisitante;
 
     private Liga liga;
 
     public Resultado(Liga liga){
         this.liga = liga;
 
-
         this.pnlTitulo = new JPanel(new GridLayout(2,1,5,5));
         this.lblTitulo = new JLabel("RESULTADOS", JLabel.CENTER);
         pnlTitulo.add(lblTitulo);
 
         this.pnlPartidos = new JPanel(new GridLayout(1,2,5,5 ));
-        this.pnlResultado = new JPanel(new GridLayout(6,5,5,5));
+        this.pnlResultado = new JPanel();
         this.comboJornadas = new JComboBox();
-        // ejemplo de marcador automático
-        for (int i = 0; i < 5; i++) {
-            pnlResultado.add(new JLabel("EquipoLocal"));
-            pnlResultado.add(new JTextField(1));
-            pnlResultado.add(new JLabel(" - ", JLabel.CENTER));
-            pnlResultado.add(new JTextField(1));
-            pnlResultado.add(new JLabel("EquipoVisitante"));
+        cargarJornadas();
+        if(comboJornadas.getItemCount() > 0){
+            mostrarJornada();
         }
-        comboJornadas.addItem("fecha1");
-        comboJornadas.addItem("fecha2");
         pnlTitulo.add(comboJornadas);
         pnlPartidos.add(pnlResultado);
 
@@ -49,6 +43,7 @@ public class Resultado extends JFrame implements ActionListener {
         btnGuardar.addActionListener(this);
         btnLimpiar.addActionListener(this);
         btnSalir.addActionListener(this);
+        comboJornadas.addActionListener(this);
 
         this.contenedor = getContentPane();
         contenedor.setLayout(new BorderLayout());
@@ -74,9 +69,39 @@ public class Resultado extends JFrame implements ActionListener {
         if(evento.getSource() == btnLimpiar){
             limpiar();
         }
+        if(evento.getSource() == comboJornadas){
+            mostrarJornada();
+        }
     }
 
     public void limpiar(){
 
+    }
+
+    public void cargarJornadas(){
+        NodoJornada aux = liga.getJornadas().getPrimero();
+        while(aux != null){
+            comboJornadas.addItem(aux.getJornada());
+            aux = aux.getSiguiente();
+        }
+    }
+
+    public void mostrarJornada(){
+        pnlResultado.removeAll();
+        Jornada jornada = (Jornada) comboJornadas.getSelectedItem();
+        int cantidadPartidos = jornada.getPartidos().contar();
+        NodoPartido aux = jornada.getPartidos().getPrimero();
+        pnlResultado.setLayout(new GridLayout(cantidadPartidos,5,5,5));
+        while(aux != null){
+            Partido partido = aux.getPartido();
+            pnlResultado.add(new JLabel(partido.getLocal().getNombre()));
+            pnlResultado.add(new JTextField(2));
+            pnlResultado.add(new JLabel("-", JLabel.CENTER));
+            pnlResultado.add(new JTextField(2));
+            pnlResultado.add(new JLabel(partido.getVisitante().getNombre()));
+            aux = aux.getSiguiente();
+        }
+        pnlResultado.revalidate();
+        pnlResultado.repaint();
     }
 }
