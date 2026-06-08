@@ -11,7 +11,7 @@ public class Clasificacion extends JFrame implements ActionListener {
     private Container contenedor;
     private Liga liga;
 
-    public Clasificacion() {
+    public Clasificacion(Liga liga) {
 
         // Titulo
         pnlTitulo = new JPanel();

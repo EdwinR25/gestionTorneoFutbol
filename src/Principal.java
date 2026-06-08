@@ -71,6 +71,16 @@ public class Principal extends JFrame implements ActionListener{
             this.dispose();
             new Registro(liga);
         }
+        if(evento.getSource() == btnConsulta){
+            setVisible(false);
+            this.dispose();
+            new Consulta(liga);
+        }
+        if(evento.getSource() == btnClasificacion){
+            setVisible(false);
+            this.dispose();
+            new Clasificacion(liga);
+        }
         if(evento.getSource() == btnResultado){
             setVisible(false);
             this.dispose();

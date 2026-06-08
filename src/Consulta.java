@@ -12,7 +12,7 @@ public class Consulta extends JFrame implements ActionListener {
     private Container contenedor;
     private Liga liga;
 
-    public Consulta() {
+    public Consulta(Liga liga) {
         // Título
         pnlTitulo = new JPanel();
         lblTitulo = new JLabel("CONSULTA DE EQUIPOS");
