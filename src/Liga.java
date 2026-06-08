@@ -84,32 +84,62 @@ public class Liga {
         }
     }
 
-    public void mostrarCalendario(){
-        NodoJornada auxJornada =
-                listaJornadas.getPrimero();
+    public void calcularTabla(){
+        NodoEquipo auxEquipo = listaEquipos.getPrimero();
+        while(auxEquipo != null){
+            Equipo equipo = auxEquipo.getEquipo();
+            equipo.setDerrotas(0);
+            equipo.setEmpates(0);
+            equipo.setVictorias(0);
+            equipo.setPuntos(0);
+            equipo.setGolesFavor(0);
+            equipo.setGolesContra(0);
+            auxEquipo = auxEquipo.getSiguiente();
+        }
+        NodoJornada auxJornada = listaJornadas.getPrimero();
         while(auxJornada != null){
-            Jornada jornada =
-                    auxJornada.getJornada();
-            System.out.println(
-                    "\nJORNADA "
-                            + jornada.getFecha()
-            );
-            NodoPartido auxPartido =
-                    jornada.getPartidos()
-                            .getPrimero();
+            Jornada jornada = auxJornada.getJornada();
+            NodoPartido auxPartido = jornada.getPartidos().getPrimero();
             while(auxPartido != null){
-                Partido partido =
-                        auxPartido.getPartido();
-                System.out.println(
-                        partido.getLocal().getNombre()
-                                + " vs "
-                                + partido.getVisitante().getNombre()
-                );
-                auxPartido =
-                        auxPartido.getSiguiente();
+                Partido partido = auxPartido.getPartido();
+                if(partido.isJugado()){
+                    actualizarEstadisticas(partido);
+                }
+                auxPartido.getSiguiente();
             }
-            auxJornada =
-                    auxJornada.getSiguiente();
+            auxJornada.getSiguiente();
+        }
+    }
+
+    public void actualizarEstadisticas(Partido partido){
+        Equipo local = partido.getLocal();
+        Equipo visitante = partido.getVisitante();
+
+        int goleslocal = partido.getGolesLocal();
+        int golesVisitante = partido.getGolesVisitante();
+
+        local.setPartidosJugados(local.getPartidosJugados() + 1);
+        visitante.setPartidosJugados(visitante.getPartidosJugados() + 1);
+
+        local.setGolesFavor(local.getGolesFavor() + goleslocal);
+        visitante.setGolesFavor(visitante.getGolesFavor() + golesVisitante);
+
+        local.setGolesContra(local.getGolesContra() + golesVisitante);
+        visitante.setGolesContra(visitante.getGolesContra() + goleslocal);
+
+        if(goleslocal > golesVisitante){
+            local.setVictorias(local.getVictorias() + 1);
+            visitante.setDerrotas(visitante.getDerrotas() + 1);
+            local.setPuntos(local.getPuntos() + 3);
+        } else if(goleslocal < golesVisitante){
+            visitante.setVictorias(visitante.getVictorias() + 1);
+            local.setDerrotas(local.getDerrotas() + 1);
+            visitante.setPuntos(visitante.getPuntos() + 3);
+        } else {
+            local.setEmpates(local.getEmpates() + 1);
+            visitante.setEmpates(visitante.getEmpates() + 1);
+            local.setPuntos(local.getPuntos() + 1);
+            visitante.setPuntos(visitante.getPuntos() + 1);
         }
     }
 }
