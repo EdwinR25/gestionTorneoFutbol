@@ -1,0 +1,5 @@
+Atletico Nacional;Verde;Atanasio Girardot
+Millonarios;Azul;El Campin
+America de Cali;Rojo;Pascual Guerrero
+Independiente Santa Fe;Rojo-Blanco;El Campin
+Deportivo Cali;Verde-Blanco;Palmaseca

@@ -5,7 +5,7 @@ import java.lang.*;
 public class Principal extends JFrame implements ActionListener{
     private JPanel pnlTitulo, pnlOpciones, pnlSalida;
     private JButton btnRegistro, btnConsulta, btnResultado, btnClasificacion;
-    private JButton btnGenerar, btnSalir;
+    private JButton btnGenerar, btnImportar, btnSalir;
     private Container contenedor;
 
     private Liga liga;
@@ -15,7 +15,7 @@ public class Principal extends JFrame implements ActionListener{
 
         //definicion objetos panel del titulo
         this.pnlTitulo = new JPanel(new GridLayout(1,1,5,5));
-        pnlTitulo.add(new JLabel("LIGA DE CAMPEONES", JLabel.CENTER));
+        pnlTitulo.add(new JLabel("BETPLAY DIMAYOR", JLabel.CENTER));
 
         //definicion panel de objetos de las opciones
         this.pnlOpciones = new JPanel();
@@ -32,10 +32,12 @@ public class Principal extends JFrame implements ActionListener{
 
         //definicion panel de los botones
         this.pnlSalida = new JPanel();
-        this.pnlSalida.setLayout(new GridLayout(1,2, 5, 5));
-        this.btnGenerar = new JButton("Iniciar Liga");
+        this.pnlSalida.setLayout(new GridLayout(1,3, 5, 5));
+        this.btnGenerar = new JButton("Generar");
+        this.btnImportar = new JButton("Importar");
         this.btnSalir = new JButton("Salir");
         pnlSalida.add(btnGenerar);
+        pnlSalida.add(btnImportar);
         pnlSalida.add(btnSalir);
 
         // Asignación de las acciones a los botones
@@ -44,6 +46,7 @@ public class Principal extends JFrame implements ActionListener{
         btnResultado.addActionListener(this);
         btnClasificacion.addActionListener(this);
         btnGenerar.addActionListener(this);
+        btnImportar.addActionListener(this);
         btnSalir.addActionListener(this);
 
         // el contenedor obtiene el frame donde ubica los objetos graficos
@@ -85,6 +88,10 @@ public class Principal extends JFrame implements ActionListener{
         if(evento.getSource() == btnGenerar){
             liga.generarCalendario();
             JOptionPane.showMessageDialog(null, "Calendario generado correctamente.");
+        }
+        if(evento.getSource() == btnImportar){
+            liga.cargarEquipos("data\\equipos.txt");
+            liga.cargarJugadores("data\\jugadores.txt");
         }
         if(evento.getSource() == btnSalir){
             System.exit(0);

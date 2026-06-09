@@ -1,3 +1,6 @@
+import javax.swing.*;
+import java.io.*;
+
 public class Liga {
     private ListaEquipos listaEquipos;
     private ListaJornadas listaJornadas;
@@ -140,6 +143,52 @@ public class Liga {
             visitante.setEmpates(visitante.getEmpates() + 1);
             local.setPuntos(local.getPuntos() + 1);
             visitante.setPuntos(visitante.getPuntos() + 1);
+        }
+    }
+
+    public Equipo buscarEquipo(String nombre){
+        NodoEquipo aux = listaEquipos.getPrimero();
+        while(aux != null){
+            if(aux.getEquipo().getNombre().equalsIgnoreCase(nombre)){
+                return aux.getEquipo();
+            }
+            aux = aux.getSiguiente();
+        }
+        return null;
+    }
+
+    public void cargarEquipos(String ruta){
+        try{
+            BufferedReader br = new BufferedReader(new FileReader(ruta));
+            String linea;
+            while((linea = br.readLine()) != null){
+                String[] datos = linea.split(";");
+                Equipo equipo = new Equipo(datos[0], datos[1], datos[2]);
+                listaEquipos.insertar(equipo);
+            }
+            br.close();
+            JOptionPane.showMessageDialog(null, "Equipos importados correctamente.");
+        } catch(IOException e){
+            JOptionPane.showMessageDialog(null, "Error lectura de equipos.");
+        }
+    }
+
+    public void cargarJugadores(String ruta){
+        try{
+            BufferedReader br = new BufferedReader(new FileReader(ruta));
+            String linea;
+            while((linea = br.readLine()) != null){
+                String[] datos = linea.split(";");
+                Jugador jugador = new Jugador(datos[0], datos[1], Integer.parseInt(datos[2]), Integer.parseInt(datos[3]));
+                Equipo equipo = buscarEquipo(datos[4]);
+                if(equipo != null){
+                    equipo.getJugadores().insertar(jugador);
+                }
+            }
+            JOptionPane.showMessageDialog(null, "Jugadores importados correctamente.");
+            br.close();
+        } catch (IOException e){
+            JOptionPane.showMessageDialog(null, "Error lectura de jugadores.");
         }
     }
 }

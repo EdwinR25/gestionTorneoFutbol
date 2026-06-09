@@ -50,7 +50,7 @@ public class Registro extends JFrame implements ActionListener {
         pnlEquipo.setVisible(false);
 
         //Menú central equipo
-        this.pnlJugador = new JPanel(new GridLayout(5,2,5,5));
+        this.pnlJugador = new JPanel(new GridLayout(5,2,2,2));
         this.lblNombreJugador = new JLabel("Nombre Jugador", JLabel.RIGHT);
         this.txtNombreJugador = new JTextField(10);
         this.lblApellidoJugador = new JLabel("Apellido Jugador", JLabel.RIGHT);
@@ -80,7 +80,7 @@ public class Registro extends JFrame implements ActionListener {
         pnlFormulario.add(pnlJugador, "JUGADOR");
 
         //Menú inferior botones
-        this.pnlSalida = new JPanel(new GridLayout(1,3,5,5));
+        this.pnlSalida = new JPanel(new GridLayout(1,3,2,2));
         this.btnRegistrar = new JButton("Registrar");
         this.btnLimpiar = new JButton("Limpiar");
         this.btnSalir = new JButton("Salir");
@@ -102,7 +102,7 @@ public class Registro extends JFrame implements ActionListener {
         contenedor.add(pnlSalida, BorderLayout.SOUTH);
 
         setTitle("Registro");
-        setSize(400,300);
+        setSize(400,100);
         setVisible(true);
         setLocationRelativeTo(null);
         setResizable(false);
@@ -113,9 +113,11 @@ public class Registro extends JFrame implements ActionListener {
         CardLayout c1 = (CardLayout) pnlFormulario.getLayout();
         if(evento.getSource() == radioEquipo){
             c1.show(pnlFormulario, "EQUIPO");
+            setSize(400,175);
         }
         if(evento.getSource() == radioJugador){
             c1.show(pnlFormulario, "JUGADOR");
+            setSize(400,225);
         }
         if(evento.getSource() == btnRegistrar){
             if(radioEquipo.isSelected()){

@@ -1,0 +1,25 @@
+Juan;Perez;22;1001;Atletico Nacional
+Carlos;Gomez;24;1002;Atletico Nacional
+Andres;Lopez;21;1003;Atletico Nacional
+Mateo;Torres;25;1004;Atletico Nacional
+Daniel;Ramirez;23;1005;Atletico Nacional
+Santiago;Rodriguez;22;2001;Millonarios
+Felipe;Moreno;26;2002;Millonarios
+Nicolas;Castro;24;2003;Millonarios
+Javier;Suarez;21;2004;Millonarios
+Kevin;Herrera;23;2005;Millonarios
+Luis;Martinez;22;3001;America de Cali
+Miguel;Rojas;24;3002;America de Cali
+Cristian;Vargas;20;3003;America de Cali
+Jhon;Mendoza;25;3004;America de Cali
+David;Quintero;23;3005;America de Cali
+Sebastian;Garcia;21;4001;Independiente Santa Fe
+Camilo;Diaz;24;4002;Independiente Santa Fe
+Brayan;Ortiz;22;4003;Independiente Santa Fe
+Alejandro;Pineda;26;4004;Independiente Santa Fe
+Esteban;Salazar;23;4005;Independiente Santa Fe
+Julian;Gutierrez;22;5001;Deportivo Cali
+Oscar;Valencia;24;5002;Deportivo Cali
+Juan;Cardona;21;5003;Deportivo Cali
+Diego;Cortes;25;5004;Deportivo Cali
+Mauricio;Reyes;23;5005;Deportivo Cali

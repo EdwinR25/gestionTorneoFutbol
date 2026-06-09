@@ -53,7 +53,6 @@ public class Resultado extends JFrame implements ActionListener {
         contenedor.add(pnlBotones, BorderLayout.SOUTH);
 
         setTitle("Resultados");
-        setSize(400,300);
         setVisible(true);
         setLocationRelativeTo(null);
         setResizable(false);
@@ -134,6 +133,9 @@ public class Resultado extends JFrame implements ActionListener {
         }
         pnlResultado.revalidate();
         pnlResultado.repaint();
+
+        int altura = 200 + (cantidadPartidos * 5);
+        setSize(800, altura);
     }
 
     public void guardarMarcadores(){
