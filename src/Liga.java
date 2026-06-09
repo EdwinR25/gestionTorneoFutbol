@@ -105,9 +105,9 @@ public class Liga {
                 if(partido.isJugado()){
                     actualizarEstadisticas(partido);
                 }
-                auxPartido.getSiguiente();
+                auxPartido = auxPartido.getSiguiente();
             }
-            auxJornada.getSiguiente();
+            auxJornada = auxJornada.getSiguiente();
         }
     }
 
