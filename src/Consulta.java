@@ -6,13 +6,15 @@ public class Consulta extends JFrame implements ActionListener {
 
     private JPanel pnlTitulo, pnlSuperior, pnlCentro, pnlBotones;
     private JLabel lblTitulo, lblEquipo;
-    private JComboBox<String> comboEquipos;
+    private JComboBox<Equipo> comboEquipos;
     private JTextArea txtInfo;
     private JButton btnBuscar, btnLimpiar, btnSalir;
     private Container contenedor;
     private Liga liga;
 
     public Consulta(Liga liga) {
+        this.liga = liga;
+
         // Título
         pnlTitulo = new JPanel();
         lblTitulo = new JLabel("CONSULTA DE EQUIPOS");
@@ -22,8 +24,7 @@ public class Consulta extends JFrame implements ActionListener {
         pnlSuperior = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
         lblEquipo = new JLabel("Equipo:");
         comboEquipos = new JComboBox<>();
-        comboEquipos.addItem("Equipo 1");
-        comboEquipos.addItem("Equipo 2");
+        cargarEquipos();
 
         btnBuscar = new JButton("Buscar");
         pnlSuperior.add(lblEquipo);
@@ -71,11 +72,7 @@ public class Consulta extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == btnBuscar) {
-            String equipo = comboEquipos.getSelectedItem().toString();
-            if (equipo.equals("Equipo 1")) {
-            }
-            if (equipo.equals("Equipo 2")) {
-            }
+            mostrarEquipo();
         }
         if (e.getSource() == btnLimpiar) {
             txtInfo.setText("");
@@ -85,5 +82,31 @@ public class Consulta extends JFrame implements ActionListener {
             this.dispose();
             new Principal(liga);
         }
+    }
+
+    public void cargarEquipos(){
+        NodoEquipo aux = liga.getEquipos().getPrimero();
+        while(aux !=null){
+            comboEquipos.addItem(aux.getEquipo());
+            aux = aux.getSiguiente();
+        }
+    }
+
+    public void mostrarEquipo(){
+        Equipo equipo = (Equipo) comboEquipos.getSelectedItem();
+        if(equipo == null){
+            return;
+        }
+
+        txtInfo.setText("Equipo: " + equipo.getNombre() + "\nColor: " + equipo.getColor() + "\nEstadio: " + equipo.getEstadio() + "\n\nJUGADORES:\n ");
+        NodoJugador aux = equipo.getJugadores().getPrimero();
+        int contador = 1;
+        while(aux !=null){
+            Jugador jugador = aux.getJugador();
+            txtInfo.append("\n" + contador +". " + jugador.getNombre() + " " + jugador.getApellido() + " Edad: " + jugador.getEdad() + " ID: " + jugador.getId());
+            contador++;
+            aux = aux.getSiguiente();
+        }
+
     }
 }
