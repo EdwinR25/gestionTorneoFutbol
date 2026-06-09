@@ -6,6 +6,10 @@ public class ListaJugadores {
         primero = null;
     }
 
+    public NodoJugador getPrimero() {
+        return primero;
+    }
+
     public void insertar(Jugador jugador) {
         NodoJugador nuevo =
                 new NodoJugador(jugador);
