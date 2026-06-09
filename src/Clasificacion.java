@@ -11,33 +11,28 @@ public class Clasificacion extends JFrame implements ActionListener {
     private Container contenedor;
     private Liga liga;
 
+    private  String[] columnas = {
+            "Equipo",
+            "PJ",
+            "PG",
+            "PE",
+            "PP",
+            "Puntos"
+    };
+
     public Clasificacion(Liga liga) {
+        this.liga = liga;
 
         // Titulo
         pnlTitulo = new JPanel();
         lblTitulo = new JLabel("TABLA DE CLASIFICACIÓN");
         pnlTitulo.add(lblTitulo);
 
-        // Columnas
-        String[] columnas = {
-                "Equipo",
-                "PJ",
-                "PG",
-                "PE",
-                "PP",
-                "Puntos"
-        };
-
-        // Datos temporales
-        String[][] datos = {
-                {"Equipo 1", "3", "2", "1", "0", "7"},
-                {"Equipo 2", "3", "1", "1", "1", "4"},
-                {"Equipo 3", "3", "0", "0", "3", "0"}
-        };
-
-        tabla = new JTable(datos, columnas);
+        //Tabla
+        tabla = new JTable();
         pnlTabla = new JPanel();
         pnlTabla.add(new JScrollPane(tabla));
+        cargarTabla();
 
         // Botones
         pnlBotones = new JPanel();
@@ -67,5 +62,26 @@ public class Clasificacion extends JFrame implements ActionListener {
             Principal p = new Principal(liga);
             p.setVisible(true);
         }
+    }
+    public void cargarTabla(){
+        liga.calcularTabla();
+        int cantidadEquipos =liga.getEquipos().contar();
+        String[][] datos = new String[cantidadEquipos][6];
+        NodoEquipo aux = liga.getEquipos().getPrimero();
+        int fila = 0;
+        while(aux != null){
+            Equipo equipo = aux.getEquipo();
+
+            datos[fila][0] = equipo.getNombre();
+            datos[fila][1] = String.valueOf(equipo.getPartidosJugados());
+            datos[fila][2] = String.valueOf(equipo.getVictorias());
+            datos[fila][3] = String.valueOf(equipo.getEmpates());
+            datos[fila][4] = String.valueOf(equipo.getDerrotas());
+            datos[fila][5] = String.valueOf(equipo.getPuntos());
+
+            fila++;
+            aux = aux.getSiguiente();
+        }
+        tabla.setModel(new javax.swing.table.DefaultTableModel(datos,columnas));
     }
 }
