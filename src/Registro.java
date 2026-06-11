@@ -13,7 +13,7 @@ public class Registro extends JFrame implements ActionListener {
     private JTextField txtNombreEquipo, txtColorEquipo, txtEstadioEquipo;
     private JTextField txtNombreJugador, txtApellidoJugador, txtEdadJugador, txtIdJugador;
     private JComboBox comboEquipo;
-    private JButton btnRegistrar, btnLimpiar, btnSalir;
+    private JButton btnRegistrar, btnActualizar, btnLimpiar, btnBuscar, btnSalir;
     private Container contenedor;
 
     private Liga liga;
@@ -34,7 +34,7 @@ public class Registro extends JFrame implements ActionListener {
         pnlSeleccion.add(new JLabel(""));
 
         //Menú central equipo
-        this.pnlEquipo = new JPanel(new GridLayout(3,2,5,5));
+        this.pnlEquipo = new JPanel(new GridLayout(3,2,2,2));
         this.lblNombreEquipo = new JLabel("Nombre Equipo", JLabel.RIGHT);
         this.txtNombreEquipo = new JTextField(10);
         this.lblColorEquipo = new JLabel("Color Equipo", JLabel.RIGHT);
@@ -49,7 +49,7 @@ public class Registro extends JFrame implements ActionListener {
         pnlEquipo.add(txtEstadioEquipo);
         pnlEquipo.setVisible(false);
 
-        //Menú central equipo
+        //Menú central jugador
         this.pnlJugador = new JPanel(new GridLayout(5,2,2,2));
         this.lblNombreJugador = new JLabel("Nombre Jugador", JLabel.RIGHT);
         this.txtNombreJugador = new JTextField(10);
@@ -80,17 +80,24 @@ public class Registro extends JFrame implements ActionListener {
         pnlFormulario.add(pnlJugador, "JUGADOR");
 
         //Menú inferior botones
-        this.pnlSalida = new JPanel(new GridLayout(1,3,2,2));
+        this.pnlSalida = new JPanel(new GridLayout(2,3,2,2));
         this.btnRegistrar = new JButton("Registrar");
         this.btnLimpiar = new JButton("Limpiar");
+        this.btnActualizar = new JButton("Actualizar");
+        this.btnBuscar = new JButton("Buscar");
         this.btnSalir = new JButton("Salir");
         pnlSalida.add(btnRegistrar);
+        pnlSalida.add(btnActualizar);
+        pnlSalida.add(btnBuscar);
         pnlSalida.add(btnLimpiar);
+        pnlSalida.add(new JLabel(""));
         pnlSalida.add(btnSalir);
 
         radioJugador.addActionListener(this);
         radioEquipo.addActionListener(this);
         btnRegistrar.addActionListener(this);
+        btnActualizar.addActionListener(this);
+        btnBuscar.addActionListener(this);
         btnLimpiar.addActionListener(this);
         btnSalir.addActionListener(this);
 
@@ -102,7 +109,7 @@ public class Registro extends JFrame implements ActionListener {
         contenedor.add(pnlSalida, BorderLayout.SOUTH);
 
         setTitle("Registro");
-        setSize(400,100);
+        setSize(400,120);
         setVisible(true);
         setLocationRelativeTo(null);
         setResizable(false);
@@ -113,7 +120,7 @@ public class Registro extends JFrame implements ActionListener {
         CardLayout c1 = (CardLayout) pnlFormulario.getLayout();
         if(evento.getSource() == radioEquipo){
             c1.show(pnlFormulario, "EQUIPO");
-            setSize(400,175);
+            setSize(400,180);
         }
         if(evento.getSource() == radioJugador){
             c1.show(pnlFormulario, "JUGADOR");
@@ -163,6 +170,82 @@ public class Registro extends JFrame implements ActionListener {
                 }
             }
         }
+        if(evento.getSource() == btnActualizar){
+            if(radioEquipo.isSelected()){
+                String nombreEquipo = txtNombreEquipo.getText().trim();
+                String colorEquipo = txtColorEquipo.getText().trim();
+                String estadioEquipo = txtEstadioEquipo.getText().trim();
+                if(nombreEquipo.isEmpty() || colorEquipo.isEmpty() || estadioEquipo.isEmpty()){
+                    JOptionPane.showMessageDialog(null, "No puede haber un campo vacío para actualizar al equipo.");
+                    return;
+                } else{
+                    actualizarEquipo();
+                }
+            }
+            if(radioJugador.isSelected()){
+                String nombreJugador = txtNombreJugador.getText().trim();
+                String apellidoJugador = txtApellidoJugador.getText().trim();
+                String edadJugador = txtEdadJugador.getText().trim();
+                String idJugador = txtIdJugador.getText().trim();
+                if(nombreJugador.isEmpty() || apellidoJugador.isEmpty() || edadJugador.isEmpty() || idJugador.isEmpty()){
+                    JOptionPane.showMessageDialog(null, "No puede haber un campo vacío para actualizar al jugador.");
+                    return;
+                } else{
+                    try{
+                        int id = Integer.parseInt(txtIdJugador.getText());
+                        actualizarJugador();
+                        limpiar();
+                    } catch(NumberFormatException e){
+                        JOptionPane.showMessageDialog(null, "El ID debe ser numérico.");
+                        return;
+                    }
+                }
+            }
+        }
+        if(evento.getSource() == btnBuscar){
+            if(radioEquipo.isSelected()){
+                String nombreEquipo = txtNombreEquipo.getText().trim();
+                if(nombreEquipo.isEmpty()){
+                    JOptionPane.showMessageDialog(null,"Debe ingresar el nombre del equipo que desea buscar.");
+                    return;
+                } else{
+                    String nombre = txtNombreEquipo.getText();
+                    Equipo equipo = liga.buscarEquipo(nombre);
+                    if(equipo == null){
+                        JOptionPane.showMessageDialog(null, "Equipo no encontrado.");
+                    } else{
+                        txtNombreEquipo.setText(equipo.getNombre());
+                        txtColorEquipo.setText(equipo.getColor());
+                        txtEstadioEquipo.setText(equipo.getEstadio());
+                    }
+                }
+            }
+            if(radioJugador.isSelected()){
+                String idJugador = txtIdJugador.getText().trim();
+                if(idJugador.isEmpty()){
+                    JOptionPane.showMessageDialog(null, "Debe ingresar el id del jugador que desea buscar.");
+                    return;
+                } else{
+                    try{
+                        int id = Integer.parseInt(txtIdJugador.getText());
+                        Jugador jugador = liga.buscarJugador(id);
+                        if(jugador == null){
+                            JOptionPane.showMessageDialog(null, "Jugador no encontrado.");
+                        } else{
+                            Equipo equipo = liga.buscarEquipoJugador(id);
+                            txtNombreJugador.setText(jugador.getNombre());
+                            txtApellidoJugador.setText(jugador.getApellido());
+                            txtIdJugador.setText(String.valueOf(jugador.getId()));
+                            txtEdadJugador.setText(String.valueOf(jugador.getEdad()));
+                            comboEquipo.setSelectedItem(equipo);
+                        }
+                    } catch(NumberFormatException e){
+                        JOptionPane.showMessageDialog(null, "El ID debe ser numérico.");
+                        return;
+                    }
+                }
+            }
+        }
         if(evento.getSource() == btnLimpiar ){
             limpiar();
         }
@@ -193,6 +276,36 @@ public class Registro extends JFrame implements ActionListener {
             aux = aux.getSiguiente();
         }
         return false;
+    }
+
+    public void actualizarEquipo(){
+        String nombre = txtNombreEquipo.getText();
+        Equipo equipo = liga.buscarEquipo(nombre);
+        if(equipo == null){
+            JOptionPane.showMessageDialog(null, "El equipo no existe.");
+            return;
+        }
+        equipo.setColor(txtColorEquipo.getText());
+        equipo.setEstadio(txtEstadioEquipo.getText());
+        JOptionPane.showMessageDialog(null,"Equipo Actualizado.");
+    }
+
+    public void actualizarJugador(){
+        int id = Integer.parseInt(txtIdJugador.getText());
+        Jugador jugador = liga.buscarJugador(id);
+        if(jugador == null){
+            JOptionPane.showMessageDialog(null, "El jugador no existe.");
+            return;
+        }
+        try{
+            int edad = Integer.parseInt(txtEdadJugador.getText());
+            jugador.setNombre(txtNombreJugador.getText());
+            jugador.setApellido(txtApellidoJugador.getText());
+            jugador.setEdad(edad);
+            JOptionPane.showMessageDialog(null, "Jugador actualizado.");
+        } catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(null, "La edad debe ser numérica.");
+        }
     }
 
     public void limpiar(){

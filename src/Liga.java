@@ -157,6 +157,36 @@ public class Liga {
         return null;
     }
 
+    public Jugador buscarJugador(int id){
+        NodoEquipo auxEquipo = listaEquipos.getPrimero();
+        while(auxEquipo != null){
+            NodoJugador auxJugador = auxEquipo.getEquipo().getJugadores().getPrimero();
+            while(auxJugador != null){
+                if(auxJugador.getJugador().getId() == id){
+                    return auxJugador.getJugador();
+                }
+                auxJugador = auxJugador.getSiguiente();
+            }
+            auxEquipo = auxEquipo.getSiguiente();
+        }
+        return null;
+    }
+
+    public Equipo buscarEquipoJugador(int id){
+        NodoEquipo auxEquipo = listaEquipos.getPrimero();
+        while(auxEquipo != null){
+            NodoJugador auxJugador = auxEquipo.getEquipo().getJugadores().getPrimero();
+            while(auxJugador != null){
+                if(auxJugador.getJugador().getId() == id){
+                    return auxEquipo.getEquipo();
+                }
+                auxJugador = auxJugador.getSiguiente();
+            }
+            auxEquipo = auxEquipo.getSiguiente();
+        }
+        return null;
+    }
+
     public void cargarEquipos(String ruta){
         try{
             BufferedReader br = new BufferedReader(new FileReader(ruta));
