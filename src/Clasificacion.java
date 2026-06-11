@@ -1,4 +1,5 @@
 import javax.swing.*;
+import javax.swing.table.TableColumnModel;
 import java.awt.*;
 import java.awt.event.*;
 
@@ -12,11 +13,15 @@ public class Clasificacion extends JFrame implements ActionListener {
     private Liga liga;
 
     private  String[] columnas = {
+            "Puesto",
             "Equipo",
             "PJ",
             "PG",
             "PE",
             "PP",
+            "GF",
+            "GC",
+            "DG",
             "Puntos"
     };
 
@@ -30,26 +35,27 @@ public class Clasificacion extends JFrame implements ActionListener {
 
         //Tabla
         tabla = new JTable();
-        pnlTabla = new JPanel();
-        pnlTabla.add(new JScrollPane(tabla));
+        tabla.setRowHeight(25);
+        tabla.setEnabled(false);
         cargarTabla();
+        pnlTabla = new JPanel(new BorderLayout());
+        pnlTabla.add(new JScrollPane(tabla), BorderLayout.CENTER);
 
         // Botones
         pnlBotones = new JPanel();
         btnSalir = new JButton("Salir");
         pnlBotones.add(btnSalir);
-
         btnSalir.addActionListener(this);
 
         // Contenedor
         contenedor = getContentPane();
-        contenedor.setLayout(new BorderLayout());
+        contenedor.setLayout(new BorderLayout(10, 10));
         contenedor.add(pnlTitulo, BorderLayout.NORTH);
         contenedor.add(pnlTabla, BorderLayout.CENTER);
         contenedor.add(pnlBotones, BorderLayout.SOUTH);
 
         setTitle("Clasificación");
-        setSize(500, 300);
+        setSize(850, 400);
         setLocationRelativeTo(null);
         setResizable(false);
         setVisible(true);
@@ -66,22 +72,59 @@ public class Clasificacion extends JFrame implements ActionListener {
     public void cargarTabla(){
         liga.calcularTabla();
         int cantidadEquipos =liga.getEquipos().contar();
-        String[][] datos = new String[cantidadEquipos][6];
+        Equipo[] equipos = new Equipo[cantidadEquipos];
         NodoEquipo aux = liga.getEquipos().getPrimero();
-        int fila = 0;
+        int posicion = 0;
         while(aux != null){
-            Equipo equipo = aux.getEquipo();
-
-            datos[fila][0] = equipo.getNombre();
-            datos[fila][1] = String.valueOf(equipo.getPartidosJugados());
-            datos[fila][2] = String.valueOf(equipo.getVictorias());
-            datos[fila][3] = String.valueOf(equipo.getEmpates());
-            datos[fila][4] = String.valueOf(equipo.getDerrotas());
-            datos[fila][5] = String.valueOf(equipo.getPuntos());
-
-            fila++;
+            equipos[posicion] = aux.getEquipo();
+            posicion++;
             aux = aux.getSiguiente();
         }
-        tabla.setModel(new javax.swing.table.DefaultTableModel(datos,columnas));
+
+        //Ordenar por puntos
+
+        for (int i = 0; i < cantidadEquipos - 1; i++) {
+            for (int j = i + 1; j < cantidadEquipos; j++) {
+                if(equipos[i].getPuntos() < equipos[j].getPuntos()){
+                    Equipo temp = equipos[i];
+                    equipos[i] = equipos[j];
+                    equipos[j] = temp;
+                }
+            }
+        }
+        String[][] datos = new String[cantidadEquipos][10];
+        for (int fila = 0; fila < cantidadEquipos; fila++) {
+            Equipo equipo = equipos[fila];
+            int pj = equipo.getVictorias() + equipo.getEmpates() + equipo.getDerrotas();
+            int dg = equipo.getGolesFavor() - equipo.getGolesContra();
+
+            datos[fila][0] = String.valueOf(fila + 1);
+            datos[fila][1] = equipo.getNombre();
+            datos[fila][2] = String.valueOf(pj);
+            datos[fila][3] = String.valueOf(equipo.getVictorias());
+            datos[fila][4] = String.valueOf(equipo.getEmpates());
+            datos[fila][5] = String.valueOf(equipo.getDerrotas());
+            datos[fila][6] = String.valueOf(equipo.getGolesFavor());
+            datos[fila][7] = String.valueOf(equipo.getGolesContra());
+            datos[fila][8] = String.valueOf(dg);
+            datos[fila][9] = String.valueOf(equipo.getPuntos());
+        }
+        tabla.setModel(new javax.swing.table.DefaultTableModel(datos, columnas));
+
+        //Ancho de cada columna
+
+        TableColumnModel modeloColumnas = tabla.getColumnModel();
+
+        modeloColumnas.getColumn(0).setPreferredWidth(50);
+        modeloColumnas.getColumn(1).setPreferredWidth(220);
+        modeloColumnas.getColumn(2).setPreferredWidth(45);
+        modeloColumnas.getColumn(3).setPreferredWidth(45);
+        modeloColumnas.getColumn(4).setPreferredWidth(45);
+        modeloColumnas.getColumn(5).setPreferredWidth(45);
+        modeloColumnas.getColumn(6).setPreferredWidth(45);
+        modeloColumnas.getColumn(7).setPreferredWidth(45);
+        modeloColumnas.getColumn(8).setPreferredWidth(45);
+        modeloColumnas.getColumn(9).setPreferredWidth(60);
+
     }
 }
