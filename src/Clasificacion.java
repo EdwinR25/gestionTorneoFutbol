@@ -81,7 +81,7 @@ public class Clasificacion extends JFrame implements ActionListener {
             aux = aux.getSiguiente();
         }
 
-        //Ordenar por puntos
+        //Ordenar por puntos y diferencia de gol
 
         for (int i = 0; i < cantidadEquipos - 1; i++) {
             for (int j = i + 1; j < cantidadEquipos; j++) {
@@ -89,6 +89,11 @@ public class Clasificacion extends JFrame implements ActionListener {
                     Equipo temp = equipos[i];
                     equipos[i] = equipos[j];
                     equipos[j] = temp;
+                } else if (equipos[i].getPuntos() == equipos[j].getPuntos() && equipos[i].getDiferenciaGol() < equipos[j].getDiferenciaGol()) {
+                   Equipo temp = equipos[i];
+                   equipos[i] = equipos[j];
+                   equipos[j] = temp;
+
                 }
             }
         }
@@ -106,7 +111,7 @@ public class Clasificacion extends JFrame implements ActionListener {
             datos[fila][5] = String.valueOf(equipo.getDerrotas());
             datos[fila][6] = String.valueOf(equipo.getGolesFavor());
             datos[fila][7] = String.valueOf(equipo.getGolesContra());
-            datos[fila][8] = String.valueOf(dg);
+            datos[fila][8] = String.valueOf(equipo.getDiferenciaGol());
             datos[fila][9] = String.valueOf(equipo.getPuntos());
         }
         tabla.setModel(new javax.swing.table.DefaultTableModel(datos, columnas));

@@ -93,7 +93,7 @@ public class Equipo {
     }
 
     public int getDiferenciaGol() {
-        return diferenciaGol;
+        return golesFavor - golesContra;
     }
 
     public void setDiferenciaGol(int diferenciaGol) {
