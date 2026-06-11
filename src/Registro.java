@@ -159,6 +159,10 @@ public class Registro extends JFrame implements ActionListener {
                     try{
                         int edad = Integer.parseInt(txtEdadJugador.getText());
                         int id = Integer.parseInt(txtIdJugador.getText());
+                        if(liga.buscarJugador(id) != null){
+                            JOptionPane.showMessageDialog(null, "El jugador con ese ID ya existe.");
+                            return;
+                        }
                         Jugador jugador = new Jugador(nombreJugador,apellidoJugador,edad, id);
                         Equipo equipoSeleccionado = (Equipo) comboEquipo.getSelectedItem();
                         equipoSeleccionado.getJugadores().insertar(jugador);
