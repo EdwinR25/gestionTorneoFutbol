@@ -135,10 +135,11 @@ public class Registro extends JFrame implements ActionListener {
                     JOptionPane.showMessageDialog(null, "Debe llenar todos los campos para crear un equipo.");
                     return;
                 } else {
-                    Equipo equipo = new Equipo(nombreEquipo, colorEquipo, estadioEquipo);
-                    if(validarRepetidos(equipo)){
+                    String nombre = txtNombreEquipo.getText();
+                    if(liga.buscarEquipo(nombre) != null){
                         JOptionPane.showMessageDialog(null, "Este equipo ya existe en la liga.");
                     } else{
+                        Equipo equipo = new Equipo(nombreEquipo, colorEquipo, estadioEquipo);
                         liga.getEquipos().insertar(equipo);
                         actualizarCombo();
                         JOptionPane.showMessageDialog(null, "Equipo registrado correctamente.");
@@ -265,17 +266,6 @@ public class Registro extends JFrame implements ActionListener {
             comboEquipo.addItem(aux.getEquipo());
             aux = aux.getSiguiente();
         }
-    }
-
-    public boolean validarRepetidos(Equipo equipo){
-        NodoEquipo aux = liga.getEquipos().getPrimero();
-        while(aux != null){
-            if(aux.getEquipo().getNombre().equalsIgnoreCase(equipo.getNombre())){
-                return true;
-            }
-            aux = aux.getSiguiente();
-        }
-        return false;
     }
 
     public void actualizarEquipo(){

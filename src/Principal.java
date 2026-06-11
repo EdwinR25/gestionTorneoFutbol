@@ -81,11 +81,19 @@ public class Principal extends JFrame implements ActionListener{
             new Clasificacion(liga);
         }
         if(evento.getSource() == btnResultado){
+            if(liga.getJornadas().getPrimero() == null){
+                JOptionPane.showMessageDialog(null, "Debe generar el calendario primero.");
+                return;
+            }
             setVisible(false);
             this.dispose();
             new Resultado(liga);
         }
         if(evento.getSource() == btnGenerar){
+            if(liga.getEquipos().contar() < 2){
+                JOptionPane.showMessageDialog(null, "Debe registrar al menos dos equipos.");
+                return;
+            }
             liga.generarCalendario();
             JOptionPane.showMessageDialog(null, "Calendario generado correctamente.");
         }

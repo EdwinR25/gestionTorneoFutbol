@@ -191,13 +191,21 @@ public class Liga {
         try{
             BufferedReader br = new BufferedReader(new FileReader(ruta));
             String linea;
+            int importados = 0;
+            int repetidos = 0;
             while((linea = br.readLine()) != null){
                 String[] datos = linea.split(";");
+                if(buscarEquipo(datos[0]) != null){
+                    repetidos++;
+                    continue;
+                }
                 Equipo equipo = new Equipo(datos[0], datos[1], datos[2]);
                 listaEquipos.insertar(equipo);
+                importados++;
             }
             br.close();
-            JOptionPane.showMessageDialog(null, "Equipos importados correctamente.");
+            JOptionPane.showMessageDialog(null, "Equipos importados correctamente.\n" +
+                    "Importados: " + importados + "\nRepetidos ignorados: " + repetidos);
         } catch(IOException e){
             JOptionPane.showMessageDialog(null, "Error lectura de equipos.");
         }
