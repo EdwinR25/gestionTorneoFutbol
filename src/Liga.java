@@ -215,15 +215,23 @@ public class Liga {
         try{
             BufferedReader br = new BufferedReader(new FileReader(ruta));
             String linea;
+            int importados = 0;
+            int repetidos = 0;
             while((linea = br.readLine()) != null){
                 String[] datos = linea.split(";");
+                if(buscarJugador(Integer.parseInt(datos[3])) != null){
+                    repetidos++;
+                    continue;
+                }
                 Jugador jugador = new Jugador(datos[0], datos[1], Integer.parseInt(datos[2]), Integer.parseInt(datos[3]));
                 Equipo equipo = buscarEquipo(datos[4]);
                 if(equipo != null){
                     equipo.getJugadores().insertar(jugador);
+                    importados++;
                 }
             }
-            JOptionPane.showMessageDialog(null, "Jugadores importados correctamente.");
+            JOptionPane.showMessageDialog(null, "Jugadores importados correctamente.\n" +
+                    "Importados: " + importados + "\nRepetidos ignorados: " + repetidos);
             br.close();
         } catch (IOException e){
             JOptionPane.showMessageDialog(null, "Error lectura de jugadores.");

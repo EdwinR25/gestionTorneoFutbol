@@ -71,6 +71,10 @@ public class Principal extends JFrame implements ActionListener{
             new Registro(liga);
         }
         if(evento.getSource() == btnConsulta){
+            if(liga.getEquipos().contar() < 1){
+                JOptionPane.showMessageDialog(null,"Debe registrar al menos un equipo.");
+                return;
+            }
             setVisible(false);
             this.dispose();
             new Consulta(liga);
